@@ -138,6 +138,14 @@ testRun(void)
             strNewBuf(cipherSpecPass(infoBackupCipherSpecManifest(infoBackup, STRDEF("20261016-120000F")))),
             "zWa/6Xtp-IVZC5444yXB+cgFDFl7MxGlgkZSaoPvTGirhPygu4jOKOXf9LO4vjfO", "shared key");
 
+        TEST_RESULT_VOID(
+            infoBackupCipherSpecAdd(
+                infoBackup, STRDEF("20261019-120000F"),
+                cipherSpecNewP(cipherTypeAes256Cbc, BUFSTRDEF("setkey2"), .digest = hashTypeSha256)),
+            "add current backup set key");
+        TEST_RESULT_VOID(infoBackupCipherRemove(infoBackup, STRDEF("20261017-120000F")), "remove backup set key");
+        TEST_RESULT_UINT(cipherSpecMapSize(infoBackupCipherSpecMap(infoBackup)), 2, "backup set key removed");
+
         // -------------------------------------------------------------------------------------------------------------------------
         TEST_TITLE("add pg info");
 

@@ -485,6 +485,24 @@ infoBackupCipherSpecAdd(InfoBackup *const this, const String *const backupLabel,
 }
 
 /**********************************************************************************************************************************/
+FN_EXTERN void
+infoBackupCipherRemove(InfoBackup *const this, const String *const id)
+{
+    FUNCTION_LOG_BEGIN(logLevelDebug);
+        FUNCTION_LOG_PARAM(INFO_BACKUP, this);
+        FUNCTION_LOG_PARAM(STRING, id);
+    FUNCTION_LOG_END();
+
+    ASSERT(this != NULL);
+    ASSERT(id != NULL);
+
+    infoCipherSpecRemove(infoPgInfo(infoBackupPg(this)), id);
+    this->pub.updated = true;
+
+    FUNCTION_LOG_RETURN_VOID();
+}
+
+/**********************************************************************************************************************************/
 FN_EXTERN InfoBackupData
 infoBackupData(const InfoBackup *const this, const unsigned int backupDataIdx)
 {
