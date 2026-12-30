@@ -809,7 +809,6 @@ static const ParseRuleCommand parseRuleCommand[CFG_COMMAND_TOTAL] =
     PARSE_RULE_COMMAND                                                                                           // cmd/stanza-rekey
     (                                                                                                            // cmd/stanza-rekey
         PARSE_RULE_COMMAND_NAME("stanza-rekey"),                                                                 // cmd/stanza-rekey
-        PARSE_RULE_COMMAND_INTERNAL(true)                                                                        // cmd/stanza-rekey
         PARSE_RULE_COMMAND_LOCK_REQUIRED(true),                                                                  // cmd/stanza-rekey
         PARSE_RULE_COMMAND_LOCK_REMOTE_REQUIRED(true),                                                           // cmd/stanza-rekey
         PARSE_RULE_COMMAND_LOCK_TYPE(All),                                                                       // cmd/stanza-rekey
@@ -4445,7 +4444,6 @@ static const ParseRuleOption parseRuleOption[CFG_OPTION_TOTAL] =
     (                                                                                                    // opt/repo-cipher-pass-old
         PARSE_RULE_OPTION_NAME("repo-cipher-pass-old"),                                                  // opt/repo-cipher-pass-old
         PARSE_RULE_OPTION_TYPE(String),                                                                  // opt/repo-cipher-pass-old
-        PARSE_RULE_OPTION_INTERNAL(true)                                                                 // opt/repo-cipher-pass-old
         PARSE_RULE_OPTION_RESET(true),                                                                   // opt/repo-cipher-pass-old
         PARSE_RULE_OPTION_REQUIRED(false),                                                               // opt/repo-cipher-pass-old
         PARSE_RULE_OPTION_SECTION(Global),                                                               // opt/repo-cipher-pass-old
@@ -4474,7 +4472,6 @@ static const ParseRuleOption parseRuleOption[CFG_OPTION_TOTAL] =
     (                                                                                                      // opt/repo-cipher-rotate
         PARSE_RULE_OPTION_NAME("repo-cipher-rotate"),                                                      // opt/repo-cipher-rotate
         PARSE_RULE_OPTION_TYPE(Time),                                                                      // opt/repo-cipher-rotate
-        PARSE_RULE_OPTION_INTERNAL(true)                                                                   // opt/repo-cipher-rotate
         PARSE_RULE_OPTION_RESET(true),                                                                     // opt/repo-cipher-rotate
         PARSE_RULE_OPTION_REQUIRED(true),                                                                  // opt/repo-cipher-rotate
         PARSE_RULE_OPTION_SECTION(Global),                                                                 // opt/repo-cipher-rotate
@@ -4548,7 +4545,7 @@ static const ParseRuleOption parseRuleOption[CFG_OPTION_TOTAL] =
     (                                                                                                             // opt/repo-format
         PARSE_RULE_OPTION_NAME("repo-format"),                                                                    // opt/repo-format
         PARSE_RULE_OPTION_TYPE(Integer),                                                                          // opt/repo-format
-        PARSE_RULE_OPTION_INTERNAL(true)                                                                          // opt/repo-format
+        PARSE_RULE_OPTION_BETA(true),                                                                             // opt/repo-format
         PARSE_RULE_OPTION_REQUIRED(true),                                                                         // opt/repo-format
         PARSE_RULE_OPTION_SECTION(CommandLine),                                                                   // opt/repo-format
         PARSE_RULE_OPTION_GROUP_ID(Repo),                                                                         // opt/repo-format

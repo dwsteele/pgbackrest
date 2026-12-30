@@ -1433,7 +1433,7 @@
 
             <admonition type="note">Encryption settings are placed in the <id>[global]</id> section, above, so the <cmd>info</cmd> command can read all stanzas. Without the <br-option>stanza</br-option> option the <cmd>info</cmd> command reads encryption settings only from the <id>[global]</id> section, so encryption settings configured per stanza require the <br-option>stanza</br-option> option to read an encrypted stanza.</admonition>
 
-            <p>Once the repository has been configured and the stanza created and checked, the repository encryption settings cannot be changed.</p>
+            <p>Once the stanza has been created the cipher type cannot be changed. The passphrase can be changed with the <link page="command" section="/command-stanza-rekey">stanza-rekey</link> command. Set <br-option>repo1-cipher-pass</br-option> to the new passphrase and <br-option>repo1-cipher-pass-old</br-option> to the old passphrase on every host where <br-option>repo1-cipher-pass</br-option> is configured, run <cmd>stanza-rekey</cmd>, then remove <br-option>repo1-cipher-pass-old</br-option>. Backups and archived WAL are not rewritten.</p>
         </section>
 
         <!-- =================================================================================================================== -->
@@ -4525,5 +4525,29 @@
 
             <backrest-config-option section="global" key="backup-standby">y</backrest-config-option>
         </backrest-config>
+    </section>
+
+    <!-- ======================================================================================================================= -->
+    <section id="repo-format">
+        <title>Repository Format 6</title>
+
+        <admonition type="important">Repository format 6 is in beta release and should not be used in production. The format may change before the GA release. The <br-option>beta</br-option> option must be enabled to prevent accidental usage of beta features.</admonition>
+
+        <p>Repository format 6 rotates the keys that encrypt the repository. The key that encrypts archived WAL is rotated by <cmd>expire</cmd> every <br-option>repo-cipher-rotate</br-option>, 90 days by default, and by <cmd>stanza-rekey</cmd>. Each full backup generates a key that encrypts the manifests and files of its backup set. Keys that are no longer needed are removed by <cmd>expire</cmd>. A stanza created at format 6 requires a passphrase generated from at least 256 random bits.</p>
+
+        <p>At format 6 <br-option>repo-retention-history</br-option> defaults to <id>0</id> so backup history is retained only for unexpired backups.</p>
+
+        <p>A new stanza is created at format 6 with the <link page="command" section="/command-stanza-create/category-command/option-repo-format">repo-format</link> option of <cmd>stanza-create</cmd>. An existing stanza is migrated with the <link page="command" section="/command-stanza-upgrade/category-command/option-repo-format">repo-format</link> option of <cmd>stanza-upgrade</cmd>. Backups and archived WAL already in the repository stay at the format they were written with and the first backup after the migration is a full backup.</p>
+
+        <admonition type="warning">A stanza cannot be migrated back to format 5. Once the stanza has been migrated a version of <backrest/> that does not support format 6 can no longer read it. Upgrade <backrest/> on every host before migrating.</admonition>
+
+        <execute-list host="{[host-pg1]}">
+            <title>Migrate the stanza to repository format 6</title>
+
+            <execute user="postgres" skip="y">
+                <exe-cmd>{[project-exe]} {[dash]}-stanza={[postgres-cluster-demo]} {[dash]}-beta {[dash]}-repo1-format=6
+                    {[dash]}-log-level-console=info stanza-upgrade</exe-cmd>
+            </execute>
+        </execute-list>
     </section>
 </doc>

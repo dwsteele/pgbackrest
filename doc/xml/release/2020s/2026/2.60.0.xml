@@ -205,7 +205,7 @@
 
         <release-development-list>
             <release-item>
-                <release-note version="2.61.0" subject="Repository encryption key rotation."/>
+                <release-note version="2.61.0" subject="Repository encryption key rotation (BETA)."/>
 
                 <github-pull-request id="2831"/>
 
@@ -219,7 +219,7 @@
             </release-item>
 
             <release-item>
-                <release-note version="2.61.0" subject="Repository encryption key rotation."/>
+                <release-note version="2.61.0" subject="Repository encryption key rotation (BETA)."/>
 
                 <commit subject="Derive the cipher key with SHA-256 at repository format 6.">
                     <github-pull-request id="2836"/>
@@ -234,7 +234,7 @@
             </release-item>
 
             <release-item>
-                <release-note version="2.61.0" subject="Repository encryption key rotation."/>
+                <release-note version="2.61.0" subject="Repository encryption key rotation (BETA)."/>
 
                 <commit subject="Pass a cipher spec rather than a type and passphrase.">
                     <github-pull-request id="2826"/>

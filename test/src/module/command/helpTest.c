@@ -191,6 +191,7 @@ testRun(void)
         "    server-ping     ping pgBackRest server\n"
         "    stanza-create   create the required stanza data\n"
         "    stanza-delete   delete a stanza\n"
+        "    stanza-rekey    rekey a stanza\n"
         "    stanza-upgrade  upgrade a stanza\n"
         "    start           allow pgBackRest processes to run\n"
         "    stop            stop pgBackRest processes from running\n"

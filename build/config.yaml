@@ -148,7 +148,6 @@ command:
   stanza-rekey:
     command-role:
       remote: {}
-    internal: true
     lock-remote-required: true
     lock-required: true
     lock-type: all
@@ -1788,7 +1787,7 @@ option:
   repo-format:
     group: repo
     type: integer
-    internal: true
+    beta: true
     default: 5
     allow-list:
       - 5
@@ -1828,7 +1827,6 @@ option:
     section: global
     type: string
     secure: true
-    internal: true
     required: false
     command: repo-type
     depend:
@@ -1841,7 +1839,6 @@ option:
     section: global
     group: repo
     type: time
-    internal: true
     format: 6
     default: 90d
     allow-range: [15d, 9999999d]
